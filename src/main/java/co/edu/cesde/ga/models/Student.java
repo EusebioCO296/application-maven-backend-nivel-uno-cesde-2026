@@ -1,0 +1,23 @@
+package co.edu.cesde.ga.models;
+
+public class Student extends Person {
+
+  private String birthDate;
+
+  public Student(){
+    super();
+  }
+
+  public Student(Long userId, String code, String documentNumber, String firstname, String lastName, Boolean status, String birthDate){
+    super(userId, code, documentNumber, firstname, lastName, status);
+    this.birthDate = birthDate;
+  }
+
+  public String getBirthDate() {
+    return birthDate;
+  }
+
+  public void setBirthDate(String birthDate) {
+    this.birthDate = birthDate;
+  }
+}

@@ -2,20 +2,18 @@ package co.edu.cesde.ga.models;
 
 public class Person {
 
-  Long userId;
-  String code;
-  String documentNumber;
-  String firstName;
-  String lastName;
-  boolean status;
+  private Long userId;
+  private String code;
+  private String documentNumber;
+  private String firstName;
+  private String lastName;
+  private Boolean status;
 
   public Long getUserId() {
     return userId;
   }
 
-  public void setUserId(Long userId) {
-    this.userId = userId;
-  }
+  public void setUserId(Long userId) { this.userId = userId; }
 
   public String getCode() {
     return code;
@@ -66,6 +64,7 @@ public class Person {
     this.status = status;
   }
 
+  public Person() {}
 
 }
 
