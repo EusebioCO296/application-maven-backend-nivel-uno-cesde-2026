@@ -47,7 +47,7 @@ public class Person {
     this.lastName = lastName;
   }
 
-  public boolean isStatus() {
+  public boolean getStatus() {
     return status;
   }
 
@@ -65,6 +65,18 @@ public class Person {
   }
 
   public Person() {}
+
+  @Override
+  public String toString() {
+    return "Person{" +
+        "userId=" + userId +
+        ", code=" + code +
+        ", documentNumber+" + documentNumber +
+        ", firstName=" + firstName +
+        ", lastName=" + lastName +
+        ", status=" + status +
+        '}';
+  }
 
 }
 
