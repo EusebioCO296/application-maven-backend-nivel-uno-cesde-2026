@@ -1,18 +1,21 @@
 package co.edu.cesde.ga.models;
 
 public class Teacher extends Person{
+  private Long teacherId;
 
   public Teacher() {
     super();
+    this.teacherId = null;
   }
 
-  public Teacher(Long userId, String code, String documentNumber, String firstName, String lastName, Boolean status) {
-    super(userId, code, documentNumber, firstName, lastName, status);
+  public Teacher(Long teacherId, String code, String documentNumber, String firstName, String lastName, Boolean status) {
+    super(code, documentNumber, firstName, lastName, status);
+    this.teacherId = teacherId;
   }
 
   @Override
   public String toString() {
-    return "Teacher " + super.toString();
+    return "Teacher" + this.teacherId;
   }
 
 }
