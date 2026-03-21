@@ -15,7 +15,14 @@ public class Teacher extends Person{
 
   @Override
   public String toString() {
-    return "Teacher" + this.teacherId;
+    return "Teacher {" +
+        ", code='" + getCode() + '\''+
+        ", documentNumber='" + getDocumentNumber() + '\'' +
+        ", firstName='" + getFirstName() + '\'' +
+        ", lastName='" + getLastName() + '\'' +
+        ", status='" + getStatus() +
+        ", teacherId=" + teacherId +
+        "}";
   }
 
 }

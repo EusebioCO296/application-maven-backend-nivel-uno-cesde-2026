@@ -65,7 +65,13 @@ public abstract class Person {
 
   @Override
   public String toString() {
-    return "Person";
+    return "Person { " +
+        "code= " + code +
+        ", document number= " + documentNumber +
+        ", firstName" + firstName +
+        ", lastName" + lastName +
+        ", status" + status +
+        " }";
   }
 
 }
