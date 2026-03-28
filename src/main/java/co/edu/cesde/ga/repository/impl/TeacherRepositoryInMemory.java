@@ -31,31 +31,77 @@ public class TeacherRepositoryInMemory implements TeacherRepository {
 
   @Override
   public boolean delete(Long teacherId) {
-    return false;
+    if  (teacherId == null) {
+      return false;
+    }
+    Teacher teacher = findById(teacherId);
+    if (teacher == null) {
+      return false;
+    }
+    return teachers.remove(teacher);
   }
 
   @Override
   public boolean update(Teacher teacherUpdate) {
+    if  (teacherUpdate == null || teacherUpdate.getTeacherId() == null) {
+      return false;
+    }
+    for (Teacher teacher : teachers) {
+      if (!teacher.getTeacherId().equals(teacherUpdate.getTeacherId()) &&
+          teacher.getDocumentNumber().equals(teacherUpdate.getDocumentNumber())) {
+        return false;
+      }
+    }
+    for (int i = 0; i < teachers.size(); i++) {
+      if (teachers.get(i).getTeacherId().equals(teacherUpdate.getTeacherId())) {
+        teachers.set(i, teacherUpdate);
+        return true;
+      }
+    }
     return false;
   }
 
   @Override
   public Teacher findById(Long teacherId) {
+    if (teacherId == null || teacherId < 0L) {
+      return null;
+    }
+    for (Teacher teacher : teachers) {
+      if (teacher.getTeacherId().equals(teacherId)) {
+        return teacher;
+      }
+    }
     return null;
   }
 
   @Override
   public boolean findByDocumentNumber(String documentNumber) {
+    if  (documentNumber == null || documentNumber.isEmpty()) {
+      return false;
+    }
+    for (Teacher teacher : teachers) {
+      if (teacher.getDocumentNumber().equals(documentNumber)) {
+        return true;
+      }
+    }
     return false;
   }
 
   @Override
   public List<Teacher> findAll() {
-    return List.of();
+    return List.of(teachers.toArray(new Teacher[0]));
   }
 
   @Override
-  public boolean existsByDocumentNumber(String documentNumber) {
+  public boolean existsById(Long teacherId) {
+    if (teacherId == null || teacherId < 0L) {
+      return false;
+    }
+    for (Teacher teacher : teachers) {
+      if (teacher.getTeacherId().equals(teacherId)) {
+        return true;
+      }
+    }
     return false;
   }
 }

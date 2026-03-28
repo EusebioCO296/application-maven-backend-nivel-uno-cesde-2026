@@ -37,9 +37,7 @@ public class StudentRepositoryInMemory implements StudentRepository {
     if (student == null) {
       return false;
     }
-
     return students.remove(student);
-
   }
 
   @Override
@@ -52,7 +50,6 @@ public class StudentRepositoryInMemory implements StudentRepository {
         return false;
       }
     }
-
     for (int i = 0; i < students.size(); i++) {
       if (students.get(i).getStudentId().equals(studentUpdate.getStudentId())) {
         students.set(i, studentUpdate);
@@ -61,7 +58,6 @@ public class StudentRepositoryInMemory implements StudentRepository {
     }
     return false;
   }
-
   @Override
   public Student findById(Long studentId) {
     if (studentId == null || studentId < 0L) {
@@ -74,7 +70,6 @@ public class StudentRepositoryInMemory implements StudentRepository {
     }
     return null;
   }
-
   @Override
   public boolean findByDocumentNumber(String documentNumber) {
     if (documentNumber == null || documentNumber.isBlank()) {

@@ -18,6 +18,6 @@ public interface TeacherRepository {
 
   List<Teacher> findAll();
 
-  boolean existsByDocumentNumber(String documentNumber);
+  boolean existsById(Long teacherId);
 
 }
