@@ -14,10 +14,10 @@ public interface TeacherRepository {
 
   Teacher findById(Long teacherId);
 
-  boolean findByDocumentNumber(String documentNumber);
+  Teacher findByDocumentNumber(String documentNumber);
 
   List<Teacher> findAll();
 
-  boolean existsById(Long teacherId);
+  boolean existsByDocumentNumber(String documentNumber);
 
 }

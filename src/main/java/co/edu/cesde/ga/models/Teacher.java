@@ -16,7 +16,7 @@ public class Teacher extends Person {
     this.teacherId = teacherId;
   }
 
-  public Teacher(Long teacherId, String code, String documentNumber, String firstName, String lastName, Boolean status) {
+  public Teacher(Long teacherId, String code, String documentNumber, String firstName, String lastName, String status) {
     super(code, documentNumber, firstName, lastName, status);
     this.teacherId = teacherId;
   }

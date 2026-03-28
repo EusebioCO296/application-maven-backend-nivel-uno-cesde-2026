@@ -1,5 +1,6 @@
 package co.edu.cesde.ga.repository.impl;
 
+
 import co.edu.cesde.ga.models.Teacher;
 import co.edu.cesde.ga.repository.TeacherRepository;
 
@@ -21,7 +22,7 @@ public class TeacherRepositoryInMemory implements TeacherRepository {
     if (teacher == null) {
       return null;
     }
-    if (findByDocumentNumber(teacher.getDocumentNumber())) {
+    if (existsByDocumentNumber(teacher.getDocumentNumber())) {
       return null;
     }
     teacher.setTeacherId(nextTeacherId++);
@@ -31,7 +32,7 @@ public class TeacherRepositoryInMemory implements TeacherRepository {
 
   @Override
   public boolean delete(Long teacherId) {
-    if  (teacherId == null) {
+    if (teacherId == null) {
       return false;
     }
     Teacher teacher = findById(teacherId);
@@ -43,7 +44,7 @@ public class TeacherRepositoryInMemory implements TeacherRepository {
 
   @Override
   public boolean update(Teacher teacherUpdate) {
-    if  (teacherUpdate == null || teacherUpdate.getTeacherId() == null) {
+    if (teacherUpdate == null || teacherUpdate.getTeacherId() == null) {
       return false;
     }
     for (Teacher teacher : teachers) {
@@ -75,16 +76,16 @@ public class TeacherRepositoryInMemory implements TeacherRepository {
   }
 
   @Override
-  public boolean findByDocumentNumber(String documentNumber) {
-    if  (documentNumber == null || documentNumber.isEmpty()) {
-      return false;
+  public Teacher findByDocumentNumber(String documentNumber) {
+    if (documentNumber == null || documentNumber.isEmpty()) {
+      return null;
     }
     for (Teacher teacher : teachers) {
       if (teacher.getDocumentNumber().equals(documentNumber)) {
-        return true;
+        return teacher;
       }
     }
-    return false;
+    return null;
   }
 
   @Override
@@ -93,15 +94,8 @@ public class TeacherRepositoryInMemory implements TeacherRepository {
   }
 
   @Override
-  public boolean existsById(Long teacherId) {
-    if (teacherId == null || teacherId < 0L) {
-      return false;
-    }
-    for (Teacher teacher : teachers) {
-      if (teacher.getTeacherId().equals(teacherId)) {
-        return true;
-      }
-    }
-    return false;
+  public boolean existsByDocumentNumber(String documentNumber) {
+    return findByDocumentNumber(documentNumber) != null;
   }
+
 }

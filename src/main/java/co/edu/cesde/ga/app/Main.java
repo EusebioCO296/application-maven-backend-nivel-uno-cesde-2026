@@ -11,10 +11,10 @@ public class Main {
     teacher.setFirstName("Ana");
     System.out.println(teacher.toString());
 
-    Student student2 = new Student(2L, "1235", "987654321", "Laura", "Campo", true, "2002-02-18");
+    Student student2 = new Student(2L, "1235", "987654321", "Laura", "Campo", "true", "2002-02-18");
     System.out.println(student2.toString());
 
-    Teacher teacher2 = new Teacher(3L, "1236", "555555555", "Pedro", "Pérez", true);
+    Teacher teacher2 = new Teacher(3L, "1236", "555555555", "Pedro", "Pérez", "true");
     System.out.println(teacher2.toString());
 
   }

@@ -11,7 +11,7 @@ public class Student extends Person {
     this.birthDate = null;
   }
 
-  public Student(Long studentId, String code, String documentNumber, String firstname, String lastName, Boolean status, String birthDate){
+  public Student(Long studentId, String code, String documentNumber, String firstname, String lastName, String status, String birthDate){
     super(code, documentNumber, firstname, lastName, status);
     this.birthDate = birthDate;
     this.studentId = studentId;

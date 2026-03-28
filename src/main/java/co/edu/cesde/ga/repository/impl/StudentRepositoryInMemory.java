@@ -17,12 +17,6 @@ public class StudentRepositoryInMemory implements StudentRepository {
 
   @Override
   public Student create(Student student) {
-    if (student == null) {
-      return null;
-    }
-    if (findByDocumentNumber(student.getDocumentNumber())) {
-      return null;
-    }
     student.setStudentId(nextStudentId++);
     students.add(student);
     return student;
@@ -71,16 +65,16 @@ public class StudentRepositoryInMemory implements StudentRepository {
     return null;
   }
   @Override
-  public boolean findByDocumentNumber(String documentNumber) {
+  public Student findByDocumentNumber(String documentNumber) {
     if (documentNumber == null || documentNumber.isBlank()) {
-      return false;
+      return null;
     }
     for (Student student : students) {
       if (student.getDocumentNumber().equals(documentNumber)) {
-        return true;
+        return student;
       }
     }
-    return false;
+    return null;
   }
 
   @Override
@@ -89,16 +83,8 @@ public class StudentRepositoryInMemory implements StudentRepository {
   }
 
   @Override
-  public boolean existsById(Long studentId) {
-    if (studentId == null || studentId < 0L) {
-      return false;
-    }
-    for (Student student : students) {
-      if (studentId.equals(student.getStudentId())) {
-        return true;
-      }
-    }
-    return false;
+  public boolean existsByDocumentNumber(String documentNumber) {
+    return findByDocumentNumber(documentNumber) != null;
   }
 
 }

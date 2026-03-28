@@ -14,10 +14,10 @@ public interface StudentRepository {
 
   Student findById(Long studentId);
 
-  boolean findByDocumentNumber(String documentNumber);
+  Student findByDocumentNumber(String documentNumber);
 
   List<Student> findAll();
 
-  boolean existsById(Long studentId);
+  boolean existsByDocumentNumber(String documentNumber);
 
 }

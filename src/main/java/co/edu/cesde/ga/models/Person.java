@@ -7,9 +7,9 @@ public abstract class Person {
   protected String documentNumber;
   protected String firstName;
   protected String lastName;
-  protected Boolean status;
+  protected String status;
 
-  public Person(String code, String documentNumber, String firstname, String lastName, Boolean status) {
+  protected Person() {
   }
 
   public String getCode() {
@@ -44,24 +44,21 @@ public abstract class Person {
     this.lastName = lastName;
   }
 
-  public boolean getStatus() {
+  public String getStatus() {
     return status;
   }
 
-  public void setStatus(boolean status) {
+  public void setStatus(String status) {
     this.status = status;
   }
 
-  protected Person(String code, String documentNumber, String firstName, String lastName, boolean status) {
+  protected Person(String code, String documentNumber, String firstName, String lastName, String status) {
     this.code = code;
     this.documentNumber = documentNumber;
     this.firstName = firstName;
     this.lastName = lastName;
     this.status = status;
   }
-
-  protected Person() {}
-
 
   @Override
   public String toString() {
